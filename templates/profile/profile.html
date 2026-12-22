@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile — My Online Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='variables/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile/profile.css') }}">
+</head>
+<body class="shop-page">
+    <header class="shop-header">
+        <div class="shop-header__inner">
+            <h1 class="shop-header__logo">My Online Shop</h1>
+            <nav class="shop-nav">
+                <a class="shop-nav__link" href="#">My Profile</a>
+                <a class="shop-nav__link" href="{{url_for('profile.cart_page')}}">My Cart</a>
+                <a class="shop-nav__link shop-nav__link--logout" href="#">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shop-main">
+        <div class="shop-main__header">
+            <h2 class="shop-main__title">Our Products</h2>
+        </div>
+
+        <div class="shop-grid">
+            {% for product in products %}
+            <article class="product-card">
+                <div class="product-card__media">
+                    {% if product.image %}
+                    <img class="product-card__image"
+                         src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                         width="60" height="60" alt="{{ product.title }}">
+                    {% else %}
+                    <div class="product-card__no-image">No image</div>
+                    {% endif %}
+                </div>
+
+                <div class="product-card__body">
+                    <h3 class="product-card__title">{{ product.title }}</h3>
+                    <p class="product-card__description">{{ product.description }}</p>
+                    <p class="product-card__price">${{ "%.2f"|format(product.price) }}</p>
+                </div>
+
+<!--                <div class="product-card__footer">-->
+<!--                    <button class="product-card__add-btn" type="button">Add to cart</button>-->
+<!--                </div>-->
+                <div class="product-card__footer">
+                    <form action="{{ url_for('profile.cart_add_product', product_id=product.id) }}" method="POST">
+                        <button class="product-card__add-btn" type="submit">Add to cart</button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

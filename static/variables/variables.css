@@ -1,0 +1,14 @@
+:root {
+  --surface-bg: #f5f6fb;
+  --card-bg: #fefefe;
+  --border-soft: #e9ecf5;
+  --text-primary: #1f2430;
+  --text-secondary: #52555f;
+  --accent-primary: #3b6ef6;
+  --accent-primary-hover: #2c59d4;
+  --active-bg: #e7f6ec;
+  --active-text: #1b7a3e;
+  --disabled-bg: #fdecec;
+  --disabled-text: #b42318;
+  --animation: cubic-bezier(0.4, 0, 0.2, 1);
+}

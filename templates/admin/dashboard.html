@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='variables/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+</head>
+<body class="admin-dashboard">
+
+    <div class="admin-dashboard__container">
+        <div class="admin-dashboard__top">
+            <div class="admin-dashboard__header">
+                <h2 class="admin-dashboard__title">Admin Dashboard</h2>
+                <p class="admin-dashboard__subtitle">Manage your shop products</p>
+            </div>
+
+            <a class="admin-dashboard__add-button" href="{{ url_for('admin.create_product_route') }}">
+                + Add Product
+            </a>
+        </div>
+
+        <div class="admin-dashboard__panel">
+            <div class="admin-dashboard__panel-header">
+                <h5 class="admin-dashboard__panel-title">Products</h5>
+            </div>
+
+            <div class="admin-dashboard__table-wrap">
+                {% if products %}
+                <table class="admin-dashboard__table">
+                    <thead class="admin-dashboard__thead">
+                        <tr class="admin-dashboard__row">
+                            <th class="admin-dashboard__th admin-dashboard__th--image">Image</th>
+                            <th class="admin-dashboard__th admin-dashboard__th--title">Title</th>
+                            <th class="admin-dashboard__th admin-dashboard__th--price">Price</th>
+                            <th class="admin-dashboard__th admin-dashboard__th--description">Description</th>
+                            <th class="admin-dashboard__th admin-dashboard__th--status">Status</th>
+                            <th class="admin-dashboard__th admin-dashboard__th--actions">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="admin-dashboard__tbody">
+                    {% for product in products %}
+                    <tr class="admin-dashboard__row">
+                        <td class="admin-dashboard__td admin-dashboard__td--image">
+                            <img class="admin-dashboard__image"
+                                 src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                                 width="60" height="60" alt="{{ product.title }}">
+                        </td>
+                        <td class="admin-dashboard__td admin-dashboard__td--title">{{ product.title }}</td>
+                        <td class="admin-dashboard__td admin-dashboard__td--price">{{ product.price }}</td>
+                        <td class="admin-dashboard__td admin-dashboard__td--description">{{ product.description }}</td>
+                        <td class="admin-dashboard__td admin-dashboard__td--status">
+                            {% if product.is_active %}
+                            <span class="admin-dashboard__badge admin-dashboard__badge--active">Active</span>
+                            {% else %}
+                            <span class="admin-dashboard__badge admin-dashboard__badge--disabled">Disabled</span>
+                            {% endif %}
+                        </td>
+                        <td class="admin-dashboard__td admin-dashboard__td--actions">
+                            <div class="admin-dashboard__actions">
+                                <a class="admin-dashboard__action-link admin-dashboard__action-link--edit"
+                                   href="{{ url_for('admin.edit_product_route', product_id=product.id) }}">
+                                    Edit
+                                </a>
+
+                                <form class="admin-dashboard__delete-form"
+                                      action="{{ url_for('admin.delete_product_route', product_id=product.id) }}"
+                                      method="POST">
+                                    <button class="admin-dashboard__action-btn admin-dashboard__action-btn--delete"
+                                            type="submit">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="admin-dashboard__empty">No product available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

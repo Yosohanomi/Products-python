@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product — Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='variables/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+</head>
+<body class="admin-dashboard">
+
+    <div class="admin-dashboard__container">
+        <div class="admin-dashboard__top">
+            <div class="admin-dashboard__header">
+                <h2 class="admin-dashboard__title">Edit Product</h2>
+                <p class="admin-dashboard__subtitle">Update product details in your shop catalog</p>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="product-form__alerts">
+                {% for category, message in messages %}
+                    <div class="product-form__alert product-form__alert--{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="admin-dashboard__panel product-form__panel">
+            <div class="admin-dashboard__panel-header">
+                <h5 class="admin-dashboard__panel-title">Product Details</h5>
+            </div>
+
+            <form class="product-form" method="POST" enctype="multipart/form-data">
+                <div class="product-form__field">
+                    <label class="product-form__label" for="product-title">Product Name</label>
+                    <input class="product-form__input"
+                           id="product-title"
+                           value="{{ product.title }}"
+                           type="text"
+                           name="title"
+                           placeholder="Enter product name"
+                           required>
+                </div>
+
+                <div class="product-form__field">
+                    <label class="product-form__label" for="product-description">Description</label>
+                    <textarea class="product-form__textarea"
+                              id="product-description"
+                              name="description"
+                              rows="4"
+                              placeholder="Write a short description..."
+                              required>{{ product.description }}</textarea>
+                </div>
+
+                <div class="product-form__row">
+                    <div class="product-form__field product-form__field--half">
+                        <label class="product-form__label" for="product-price">Price</label>
+                        <input class="product-form__input"
+                               id="product-price"
+                               type="number"
+                               value="{{ product.price }}"
+                               name="price"
+                               step="0.01"
+                               min="0.01"
+                               placeholder="0.00"
+                               required>
+                    </div>
+
+                    <div class="product-form__field product-form__field--half">
+                        <span class="product-form__label">Current image</span>
+                        <div class="product-form__preview">
+                            {% if product.image %}
+                            <img class="product-form__preview-img"
+                                 src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                                 width="120" height="120" alt="{{ product.title }}">
+                            {% else %}
+                            <span class="product-form__preview-empty">No image</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="product-form__field product-form__field--half">
+                        <label class="product-form__label" for="product-image">New image (optional)</label>
+                        <input class="product-form__file"
+                               id="product-image"
+                               type="file"
+                               name="image"
+                               accept=".jpg, .jpeg, .png, .webp">
+                    </div>
+                </div>
+
+                <div class="product-form__actions">
+                    <a class="product-form__cancel" href="{{ url_for('admin.dashboard') }}">Cancel</a>
+                    <button class="product-form__submit" type="submit">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
